@@ -17,7 +17,7 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-Hi, I'm Mengze Hong, a PhD student in the [Department of Computing](https://www.polyu.edu.hk/comp/) at The Hong Kong Polytechnic University, advised by [Prof. Qing Li](https://www.polyu.edu.hk/comp/people/academic-staff/prof-li-qing/?sc_lang=en) and [Prof. Chen Jason Zhang](https://www.polyu.edu.hk/comp/people/academic-staff/prof-zhang-chen-jason/?sc_lang=en). I am also a Senior Researcher in Data and Evaluation at [Today AI](https://todayai.cn/).
+Hi, I'm Mengze Hong, a PhD student in the [Department of Computing](https://www.polyu.edu.hk/comp/) at The Hong Kong Polytechnic University, advised by [Prof. Qing Li](https://www.polyu.edu.hk/comp/people/academic-staff/prof-li-qing/?sc_lang=en) and [Prof. Chen Jason Zhang](https://www.polyu.edu.hk/comp/people/academic-staff/prof-zhang-chen-jason/?sc_lang=en). I am currently working as a Senior Researcher in Data and Evaluation at [Today AI](https://todayai.cn/).
 
 My research focuses on evaluating, aligning, and deploying user-centric AI assistants. I work on benchmarks for real-time multimodal and full-duplex assistants, and on dialogue mining and task-oriented systems for customer service.
 
