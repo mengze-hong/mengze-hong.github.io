@@ -27,12 +27,63 @@
 
   /* ---------- Header state ---------- */
   var header = document.getElementById('header');
-  function onScroll() {
+  var lastScrollY = Math.max(0, window.scrollY);
+  var lastScrollAt = performance.now();
+  var scrollDirection = 0;
+  var scrollTravel = 0;
+  var headerFrame = false;
+  function showHeader() {
+    if (header) header.classList.remove('header-hidden');
+    scrollDirection = 0;
+    scrollTravel = 0;
+  }
+  function updateHeader() {
+    headerFrame = false;
     if (!header) return;
-    header.classList.toggle('scrolled', window.scrollY > 48);
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var y = Math.min(maxY, Math.max(0, window.scrollY));
+    var now = performance.now();
+    var delta = y - lastScrollY;
+    var elapsed = Math.max(16, Math.min(120, now - lastScrollAt));
+    header.classList.toggle('scrolled', y > 48);
+    var keepVisible = y < 120 || document.body.classList.contains('menu-open') || header.querySelector(':focus-visible');
+    if (keepVisible) {
+      showHeader();
+    } else if (Math.abs(delta) >= 1) {
+      var direction = delta > 0 ? 1 : -1;
+      if (direction !== scrollDirection || now - lastScrollAt > 240) scrollTravel = 0;
+      scrollDirection = direction;
+      scrollTravel += Math.abs(delta);
+      if (direction < 0 && scrollTravel >= 10) {
+        header.classList.remove('header-hidden');
+      } else if (direction > 0 && scrollTravel >= 72 && (delta / elapsed > .35 || scrollTravel >= 180)) {
+        header.classList.add('header-hidden');
+      }
+    }
+    lastScrollY = y;
+    lastScrollAt = now;
+  }
+  function onScroll() {
+    if (!headerFrame) {
+      headerFrame = true;
+      requestAnimationFrame(updateHeader);
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('resize', function () { showHeader(); onScroll(); });
+  if (header) header.addEventListener('focusin', showHeader);
+  updateHeader();
+
+  /* ---------- Back to top ---------- */
+  document.querySelectorAll('.back-to-top').forEach(function (button) {
+    button.addEventListener('click', function () {
+      closeMenu();
+      showHeader();
+      var home = header && header.querySelector('.brand');
+      if (home) home.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
 
   /* ---------- Scroll progress ---------- */
   var progress = document.getElementById('scrollProgress');
@@ -120,6 +171,7 @@
   if (menuBtn && menu) {
     menuBtn.addEventListener('click', function () {
       var open = menu.classList.toggle('open');
+      if (open) showHeader();
       document.body.classList.toggle('menu-open', open);
       menuBtn.textContent = open ? 'Close' : 'Menu';
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
