@@ -1,72 +1,37 @@
+# mengzehong.com
 
-<h1 align="center">
-AcadHomepage
-</h1>
+Mengze Hong's academic homepage. Fully static HTML, CSS and vanilla JavaScript; no framework, build step or Jekyll is required.
 
-<div align="center">
+## V5 design
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+The actual Tango reference is https://tango-preview.18-88-152-180.sslip.io/ . This revision follows its transparent, centered desktop navigation and compact floating bar on scroll, while excluding every pink/rose accent. The palette uses light blue, pale orange and light purple. The sunglasses mark is black and white with a restrained hover motion. The original portrait is preserved at 1280 × 1641.
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+The homepage contains research, seven selected papers and work experience. Each publication is a separate card with a 16px gap. The complete publication record has 22 papers and CCF/Preprint filters. Google Scholar profile metrics are 169 citations, h-index 8 and i10-index 7, as supplied by the owner on 2 December 2026.
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+## Files
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+`index.html` is the homepage; `publications/index.html` is the complete publication list; `404.html` is the error page. `assets/css/main.css` is the single design system, with light/dark tokens at the top. `assets/js/main.js` handles themes, navigation, menu, restrained motion and BibTeX copy. Images and icons are under `assets/img/`; the CV is `assets/Mengze_Hong_CV.pdf`.
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+## Preview locally
 
-## Quick Start
+From this directory, run:
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
+```bash
+python3 -m http.server 8000
+```
 
-## Debug Locally
+Then open http://localhost:8000/ .
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server. (or us `bundle exec jekyll serve --livereload`)
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+## Editing
 
-# Acknowledges
+Edit the homepage's selected papers, experience and footer directly in `index.html`. Edit the complete publication data and template in `scripts/build_pubs.py`, then run:
 
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+```bash
+python3 scripts/build_pubs.py
+```
+
+The generator derives filter counts and year groups. Do not hand-edit its output. Replace the portrait JPG/WebP without stretching or altering the subject. The share image is `assets/img/og.jpg` (1200 × 630); the monochrome SVG favicon and Apple touch icon sit beside it.
+
+## GitHub Pages
+
+This site publishes from the root of the `master` branch in `mengze-hong/mengze-hong.github.io`. Keep `CNAME` (`mengzehong.com`) and `.nojekyll`. The old Jekyll layouts and configuration are not used by this version. V5 deployment was authorized by the owner on 3 December 2026. Legacy files and Google verification are preserved for existing links; the static homepage does not depend on them.

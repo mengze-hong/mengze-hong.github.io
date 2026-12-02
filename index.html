@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mengze Hong — Human-Centered Evaluation for AI Assistants</title>
+  <meta name="description" content="Mengze Hong is a PhD candidate in Computing at The Hong Kong Polytechnic University and a Senior Researcher at Today AI. He builds benchmarks that measure how AI assistants serve the people who use them.">
+  <meta name="author" content="Mengze Hong">
+  <link rel="canonical" href="https://mengzehong.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mengze Hong — Human-Centered Evaluation for AI Assistants">
+  <meta property="og:description" content="Benchmarks, dialogue mining, and agents that work in the real world.">
+  <meta property="og:url" content="https://mengzehong.com/">
+  <meta property="og:image" content="https://mengzehong.com/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f8fb">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mh-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mengze Hong",
+    "alternateName": "洪梦泽",
+    "url": "https://mengzehong.com/",
+    "image": "https://mengzehong.com/assets/img/portrait.jpg",
+    "jobTitle": "PhD Candidate; Senior Researcher",
+    "affiliation": [
+      { "@type": "Organization", "name": "The Hong Kong Polytechnic University" },
+      { "@type": "Organization", "name": "Today AI" }
+    ],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Nottingham" },
+    "email": "mailto:mengze.hong@connect.polyu.hk",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=2_sHYb0AAAAJ&hl=en",
+      "https://github.com/mengze-hong",
+      "https://orcid.org/0009-0003-3188-4208"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <a class="brand" href="/" aria-label="Mengze Hong, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none"><path d="M5 18.5 1 15.5M59 18.5l4-3" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M7 18c6-3 15-3.5 21-.5M57 17c-7-2.5-15-2-21 .5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M7 20c4-2.8 15-3.4 20-.6 2.6 2.5.3 11-4.1 13.5-4.4 2.6-11.7.7-14.1-4.4L7 20ZM57 19c-5-2.2-15-2.1-20.1.9-2.2 2.6.5 10.7 5 13 4.4 2.3 11.5-.5 13.4-5.8L57 19Z" fill="currentColor"/><path d="M27 21q4-4 10 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="glasses-glint" d="m12 22 5-1m25 1 5-1" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">Mengze Hong</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+      <a href="#research"><span>01</span>Research</a>
+      <a href="#publications"><span>02</span>Publications</a>
+      <a href="#cv"><span>03</span>Experience</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="mailto:mengze.hong@connect.polyu.hk">Contact</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#research">Research <span>01</span></a>
+    <a href="#publications">Publications <span>02</span></a>
+    <a href="#cv">Experience <span>03</span></a>
+    <div class="mm-foot">
+      <a href="mailto:mengze.hong@connect.polyu.hk">Email</a>
+      <a href="https://scholar.google.com/citations?user=2_sHYb0AAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/mengze-hong">GitHub</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-pills">
+              <span class="pill"><i class="dot"></i>PhD Candidate · PolyU</span>
+              <span class="pill pill-soft">Senior Researcher · Today AI</span>
+            </div>
+
+            <h1 class="hero-name">
+              <span class="name-line">Mengze Hong</span>
+            </h1>
+
+            <p class="hero-statement">I build benchmarks that measure what AI assistants <em>feel like</em> to the people who use them.</p>
+            <p class="hero-sub">My work sits between evaluation and deployment: user-centric benchmarks, dialogue mining, and agents that work outside the lab.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:mengze.hong@connect.polyu.hk">Get in touch <span>↗</span></a>
+              <a class="btn btn-glass" href="assets/Mengze_Hong_CV.pdf">Download CV <span>↓</span></a>
+            </div>
+
+            <div class="hero-bottom">
+              <div class="hero-metrics" aria-label="Google Scholar metrics">
+                <div><strong data-count="169">169</strong><span>Citations</span></div>
+                <div><strong>8</strong><span>h-index</span></div>
+                <div><strong>7</strong><span>i10-index</span></div>
+              </div>
+            <div class="hero-socials" aria-label="Profiles">
+              <a class="social-link" href="https://scholar.google.com/citations?user=2_sHYb0AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></a>
+              <a class="social-link" href="https://github.com/mengze-hong" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></a>
+              <a class="social-link" href="https://orcid.org/0009-0003-3188-4208" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.2" text-anchor="middle" font-family="Rubik, sans-serif" font-size="9.4" font-weight="700" fill="currentColor">iD</text></svg></a>
+            </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-card tilt" data-tilt>
+              <picture>
+                <source srcset="assets/img/portrait.webp" type="image/webp">
+                <img src="assets/img/portrait.jpg" alt="Portrait of Mengze Hong" width="1280" height="1641" fetchpriority="high">
+              </picture>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="section" id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-label"><i></i>01 · Research</span>
+            <h2 class="section-title">How do we know an assistant is <em>actually good?</em></h2>
+          </div>
+          <p class="section-lede">Capability benchmarks tell us what a model can do. They rarely tell us what it is like to live with. I work on three sides of that gap.</p>
+        </div>
+
+        <div class="threads">
+          <article class="thread reveal" data-tilt>
+            <div class="thread-top">
+              <span class="thread-num">01</span>
+              <span class="thread-chip">Evaluation</span>
+            </div>
+            <h3>Measure the experience</h3>
+            <p>Real users do not score a reply on a rubric. They judge whether it listened, whether it recovered from a mistake, whether it felt personal. I build benchmarks from real interaction logs that try to capture exactly that.</p>
+            <div class="thread-tags">
+              <span>User-centric evaluation</span><span>Benchmarks</span><span>Multimodal</span>
+            </div>
+            <div class="thread-papers">
+              <span class="label">Representative work</span>
+              <a href="https://aclanthology.org/2026.emnlp-main.1683/">UXBench <span>EMNLP '26</span></a>
+              <a href="https://arxiv.org/abs/2610.11638">UXBench Pro <span>Preprint 2026</span></a>
+              <a href="https://arxiv.org/abs/2611.02835">Omni-Life <span>Preprint 2026</span></a>
+              <a href="https://aclanthology.org/2025.emnlp-main.303/">QualBench <span>EMNLP '25</span></a>
+              <a href="https://aclanthology.org/2026.emnlp-industry.228/">ExhibitionBench <span>EMNLP '26</span></a>
+            </div>
+          </article>
+
+          <article class="thread reveal" data-tilt style="--d:80ms">
+            <div class="thread-top">
+              <span class="thread-num">02</span>
+              <span class="thread-chip">Dialogue</span>
+            </div>
+            <h3>Mine the conversation</h3>
+            <p>Every service dialogue is a signal about what people actually want. I turn raw conversations into intents, personas, and retrieval knowledge that models can learn from — without losing the human judgment that makes the data useful.</p>
+            <div class="thread-tags">
+              <span>Dialogue mining</span><span>Intent clustering</span><span>Retrieval</span>
+            </div>
+            <div class="thread-papers">
+              <span class="label">Representative work</span>
+              <a href="https://aclanthology.org/2025.emnlp-main.300/">Dial-In LLM <span>EMNLP '25</span></a>
+              <a href="https://aclanthology.org/2025.naacl-industry.71/">Persona dialogue LM <span>NAACL '25</span></a>
+              <a href="https://arxiv.org/abs/2601.02917">RAL2M <span>Preprint 2026</span></a>
+              <a href="https://aclanthology.org/2025.emnlp-industry.51/">Compliance chatbots <span>EMNLP '25</span></a>
+            </div>
+          </article>
+
+          <article class="thread reveal" data-tilt style="--d:160ms">
+            <div class="thread-top">
+              <span class="thread-num">03</span>
+              <span class="thread-chip">Deployment</span>
+            </div>
+            <h3>Ship the system</h3>
+            <p>Evaluation only matters if it changes what ships. I design privacy-preserving, orchestration-free automation and agentic tools that people can deploy — in banks, in assistants, and in their own research workflow.</p>
+            <div class="thread-tags">
+              <span>Agents</span><span>Deployment</span><span>Privacy</span>
+            </div>
+            <div class="thread-papers">
+              <span class="label">Representative work</span>
+              <a href="https://arxiv.org/abs/2602.15377">Orchestration-Free <span>WWW '26</span></a>
+              <a href="https://arxiv.org/abs/2602.23075">CiteLLM <span>WWW '26</span></a>
+              <a href="https://arxiv.org/abs/2511.10902">Peer Review Simulation <span>WWW '26</span></a>
+              <a href="https://ieeexplore.ieee.org/document/11460729">Federated ASR <span>ICASSP '26</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="swipe-hint" aria-hidden="true">Swipe to explore <span>→</span></p>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section class="section" id="publications">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-label"><i></i>02 · Publications</span>
+            <h2 class="section-title">Selected <em>work.</em></h2>
+          </div>
+          <a class="link-arrow section-link" href="publications/">All publications <span>↗</span></a>
+        </div>
+
+        <div class="pub-panel">
+          <article class="pub reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2026</span>
+              <div class="badges"><span class="badge ccf-b">CCF-B</span><span class="badge first">First author</span></div>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title"><a href="https://aclanthology.org/2026.emnlp-main.1683/">UXBench: Benchmarking User Experience in AI Assistants</a></h3>
+              <p class="pub-authors"><b>Mengze Hong</b>, Xia Zeng, Zeyang Lei, Sheng Wang, Chen Jason Zhang, Di Jiang, et al.</p>
+              <p class="pub-venue">EMNLP 2026 · Main Conference<span class="sep">/</span>7,400 instances from 70K real interactions</p>
+            </div>
+            <div class="pub-side">
+              <span class="pub-cites">7 citations</span>
+              <div class="pub-links">
+                <a href="https://aclanthology.org/2026.emnlp-main.1683/">Paper ↗</a>
+                <a href="https://huggingface.co/datasets/mengze-hong/UXBench">HF ↗</a>
+                <a href="https://github.com/mengze-hong/UXBench">Code ↗</a>
+                <button type="button" class="cite-btn" data-bibkey="hong2026uxbench">Cite</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2026</span>
+              <div class="badges"><span class="badge preprint">Preprint</span><span class="badge first">First author</span></div>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.02835">Omni-Life: Benchmarking Omnimodal Real-Time AI Assistants in People's Daily Lives</a></h3>
+              <p class="pub-authors"><b>Mengze Hong</b>, Z. Shang, D. Liang, et al.</p>
+              <p class="pub-venue">Preprint 2026<span class="sep">/</span>Omnimodal, real-time evaluation</p>
+            </div>
+            <div class="pub-side">
+              <span class="pub-cites">1 citation</span>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2611.02835">arXiv ↗</a>
+                <button type="button" class="cite-btn" data-bibkey="hong2026omnilife">Cite</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2026</span>
+              <div class="badges"><span class="badge ccf-a">CCF-A</span><span class="badge oral">Oral</span><span class="badge first">First author</span></div>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title"><a href="https://arxiv.org/abs/2602.15377">Orchestration-Free Customer Service Automation: A Privacy-Preserving and Flowchart-Guided Framework</a></h3>
+              <p class="pub-authors"><b>Mengze Hong</b>, Chen Jason Zhang, Zichang Guo, Hanlin Gu, Di Jiang, Qing Li</p>
+              <p class="pub-venue">The Web Conference (WWW) 2026 · Industry Track<span class="sep">/</span>Oral presentation</p>
+            </div>
+            <div class="pub-side">
+              <span class="pub-cites">2 citations</span>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2602.15377">arXiv ↗</a>
+                <a href="https://github.com/mengze-hong/Flowchart-Guided-Service-Automation">Code ↗</a>
+                <button type="button" class="cite-btn" data-bibkey="hong2026orchestration">Cite</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2025</span>
+              <div class="badges"><span class="badge ccf-b">CCF-B</span><span class="badge first">First author</span></div>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title"><a href="https://aclanthology.org/2025.emnlp-main.300/">Dial-In LLM: Human-Aligned LLM-in-the-loop Intent Clustering for Customer Service Dialogues</a></h3>
+              <p class="pub-authors"><b>Mengze Hong</b>, Wailing Ng, Chen Jason Zhang, Yuanfeng Song, Di Jiang</p>
+              <p class="pub-venue">EMNLP 2025 · Main Conference<span class="sep">/</span>100K+ real service calls, 1,507 intent clusters</p>
+            </div>
+            <div class="pub-side">
+              <span class="pub-cites">31 citations</span>
+              <div class="pub-links">
+                <a href="https://aclanthology.org/2025.emnlp-main.300/">Paper ↗</a>
+                <a href="https://github.com/mengze-hong/Dial-in-LLM">Code ↗</a>
+                <button type="button" class="cite-btn" data-bibkey="hong2025dialin">Cite</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2026</span>
+              <div class="badges"><span class="badge ccf-b">CCF-B</span><span class="badge first">First author</span></div>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title"><a href="https://aclanthology.org/2026.emnlp-industry.228/">ExhibitionBench: A Multi-Source, Multi-Task Benchmark for Evaluating LLMs as Exhibition Curation Assistants</a></h3>
+              <p class="pub-authors"><b>Mengze Hong</b>, Yanjie Sun, Mengyao Zhu, Chen Jason Zhang, Di Jiang, et al.</p>
+              <p class="pub-venue">EMNLP 2026 · Industry Track<span class="sep">/</span>23,658 cultural artifacts, 29 systems evaluated</p>
+            </div>
+            <div class="pub-side">
+              <span class="pub-cites">New</span>
+              <div class="pub-links">
+                <a href="https://aclanthology.org/2026.emnlp-industry.228/">Paper ↗</a>
+                <a href="https://github.com/mengze-hong/ExhibitionBench">Code ↗</a>
+                <button type="button" class="cite-btn" data-bibkey="hong2026exhibition">Cite</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2025</span>
+              <div class="badges"><span class="badge ccf-b">CCF-B</span><span class="badge first">First author</span></div>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title"><a href="https://aclanthology.org/2025.emnlp-main.303/">QualBench: Benchmarking Chinese LLMs with Localized Professional Qualifications for Vertical Domain Evaluation</a></h3>
+              <p class="pub-authors"><b>Mengze Hong</b>, Wailing Ng, Chen Jason Zhang, Di Jiang</p>
+              <p class="pub-venue">EMNLP 2025 · Main Conference<span class="sep">/</span>17,000+ questions across six vertical domains</p>
+            </div>
+            <div class="pub-side">
+              <span class="pub-cites">16 citations</span>
+              <div class="pub-links">
+                <a href="https://aclanthology.org/2025.emnlp-main.303/">Paper ↗</a>
+                <a href="https://github.com/mengze-hong/QualBench">Code ↗</a>
+                <button type="button" class="cite-btn" data-bibkey="hong2025qualbench">Cite</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2026</span>
+              <div class="badges"><span class="badge ccf-b">CCF-B</span><span class="badge first">First author</span></div>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11460729">Federated Heterogeneous Language Model Optimization for Hybrid Automatic Speech Recognition</a></h3>
+              <p class="pub-authors"><b>Mengze Hong</b>, Yi Gu, Di Jiang, Hanlin Gu, Chen Jason Zhang, Lu Wang, Zhiyang Su</p>
+              <p class="pub-venue">ICASSP 2026<span class="sep">/</span>Federated LM merging for privacy-preserving ASR</p>
+            </div>
+            <div class="pub-side">
+              <span class="pub-cites">2 citations</span>
+              <div class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/11460729">Paper ↗</a>
+                <button type="button" class="cite-btn" data-bibkey="hong2026federated">Cite</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CV ================= -->
+    <section class="section" id="cv">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="section-label"><i></i>03 · Experience</span>
+            <h2 class="section-title">Work <em>Experience</em></h2>
+          </div>
+          <a class="btn btn-primary cv-head-btn" href="assets/Mengze_Hong_CV.pdf">Download CV <span>↓</span></a>
+        </div>
+
+        <div class="cv-grid">
+          <div class="cv-panel">
+            <span class="panel-label">Experience</span>
+            <div class="exp-item reveal">
+              <span class="exp-date">Aug 2026 — Now</span>
+              <div>
+                <h3>Today AI</h3>
+                <span class="exp-role">Senior Researcher · Data &amp; Evaluation</span>
+                <p>Leading research on benchmarks for real-time multimodal and full-duplex AI assistants in everyday settings.</p>
+              </div>
+            </div>
+            <div class="exp-item reveal">
+              <span class="exp-date">Mar — Aug 2026</span>
+              <div>
+                <h3>Tencent · Yuanbao Team</h3>
+                <span class="exp-role">Research Intern · Project UP (Qingyun)</span>
+                <p>User-centric evaluation for a large assistant product, including UXBench and a pipeline that turned online service logs into evaluation and training signals.</p>
+              </div>
+            </div>
+            <div class="exp-item reveal">
+              <span class="exp-date">Jun 2024 — Oct 2025</span>
+              <div>
+                <h3>WeBank · AI Group</h3>
+                <span class="exp-role">NLP Research Intern</span>
+                <p>Dialogue mining and LLM-based customer service systems with Prof. Di Jiang; work that became Dial-In LLM, QualBench, and several deployed compliance tools.</p>
+              </div>
+            </div>
+            <div class="exp-item reveal">
+              <span class="exp-date">Jun — Sep 2023</span>
+              <div>
+                <h3>Luckin Coffee · President's Office</h3>
+                <span class="exp-role">Strategy Analyst Intern</span>
+                <p>Retail data analysis and international expansion strategy for one of China's largest coffee chains.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-side">
+            <div class="cv-panel">
+              <span class="panel-label">Education</span>
+              <div class="edu-item reveal">
+                <h4>The Hong Kong Polytechnic University</h4>
+                <p class="meta">PhD in Computer Science · 2024 — present</p>
+                <p class="meta accent">Advised by Prof. Qing Li &amp; Prof. Chen Jason Zhang</p>
+              </div>
+              <div class="edu-item reveal">
+                <h4>University of Nottingham</h4>
+                <p class="meta">BSc (Hons) Mathematics &amp; Data Science · 2021 — 2024</p>
+                <p class="meta accent">First Class Honours · GPA 3.98 / 4.0</p>
+              </div>
+            </div>
+
+            <div class="cv-panel">
+              <span class="panel-label">Honors &amp; Service</span>
+              <ul class="cv-list">
+                <li>Faculty Best Student Award, top 1% (2024)</li>
+                <li>Dean's Excellence Scholarship, top 1% (2023)</li>
+                <li>Session Chair, WWW 2026 Industry Track</li>
+                <li>Reviewer: ACL, EMNLP, NAACL, ACM MM, ACML</li>
+                <li>TA: COMP6708 (2025), COMP3134 (2025)</li>
+                <li>Columnist, Wen Wei Po — AI, fintech &amp; digital innovation</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-card">
+      <div class="footer-top">
+        <span class="footer-eyebrow">Let's work together</span>
+      </div>
+      <h2 class="footer-title">Let's make AI worth <em>talking to.</em></h2>
+      <a class="footer-mail" href="mailto:mengze.hong@connect.polyu.hk">mengze.hong@connect.polyu.hk <span>↗</span></a>
+
+      <div class="footer-grid">
+        <div>
+          <span class="label">Navigate</span>
+          <a href="#research">Research</a>
+          <a href="#publications">Selected work</a>
+          <a href="publications/">All publications</a>
+          <a href="#cv">Work Experience</a>
+        </div>
+        <div>
+          <span class="label">Elsewhere</span>
+          <a href="https://scholar.google.com/citations?user=2_sHYb0AAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://github.com/mengze-hong">GitHub</a>
+          <a href="https://orcid.org/0009-0003-3188-4208">ORCID</a>
+        </div>
+        <div>
+          <span class="label">Affiliation</span>
+          <p>Department of Computing<br>The Hong Kong Polytechnic University</p>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 Mengze Hong. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
