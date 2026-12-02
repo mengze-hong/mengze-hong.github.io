@@ -79,7 +79,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshPill);
 
   /* ---------- Active section ---------- */
-  var sections = ['research', 'publications', 'cv']
+  var sections = ['research', 'publications', 'cv', 'media']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var linkFor = {};

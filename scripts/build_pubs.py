@@ -149,9 +149,7 @@ def badges(p):
         out.append('<span class="badge %s">%s</span>' % (cls, label))
     if p.get("oral"):
         out.append('<span class="badge oral">Oral</span>')
-    if p["first"]:
-        out.append('<span class="badge first">First author</span>')
-    elif p.get("role"):
+    if not p["first"] and p.get("role"):
         out.append('<span class="badge role">%s</span>' % p["role"])
     if p["kind"] == "preprint":
         out.append('<span class="badge preprint">Preprint</span>')
@@ -195,6 +193,8 @@ def tags(p):
 
 def venue_line(p):
     line = ("Preprint %d" % p["year"]) if p["kind"] == "preprint" else p["venue"]
+    if p["venue"].startswith("EMNLP "):
+        line += ' <span class="badge core">CORE A*</span> <span class="badge thcpl">THCPL A</span>'
     if p.get("note"):
         line += '<span class="sep">/</span>' + p["note"]
     return line
@@ -278,11 +278,11 @@ HTML = """<!DOCTYPE html>
   <meta property="og:image" content="https://mengzehong.com/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f6f8fb">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261203-media">
   <script>
     (function () {
       try {
@@ -299,7 +299,7 @@ HTML = """<!DOCTYPE html>
 
   <header class="site-header" id="header">
     <a class="brand" href="../" aria-label="Mengze's Page, home">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none"><path d="M5 18.5 1 15.5M59 18.5l4-3" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M7 18c6-3 15-3.5 21-.5M57 17c-7-2.5-15-2-21 .5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M7 20c4-2.8 15-3.4 20-.6 2.6 2.5.3 11-4.1 13.5-4.4 2.6-11.7.7-14.1-4.4L7 20ZM57 19c-5-2.2-15-2.1-20.1.9-2.2 2.6.5 10.7 5 13 4.4 2.3 11.5-.5 13.4-5.8L57 19Z" fill="currentColor"/><path d="M27 21q4-4 10 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="glasses-glint" d="m12 22 5-1m25 1 5-1" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="brand-mark" aria-hidden="true"><img src="../assets/img/pixel-coconut-logo.png" alt="" width="48" height="48" decoding="async"></span>
       <span class="brand-name">Mengze's Page</span>
     </a>
     <nav class="nav" id="nav" aria-label="Primary">
@@ -307,6 +307,7 @@ HTML = """<!DOCTYPE html>
       <a href="../#research"><span>01</span>Research</a>
       <a href="../#publications" class="active"><span>02</span>Publications</a>
       <a href="../#cv"><span>03</span>Experience</a>
+      <a href="../#media"><span>04</span>Media</a>
     </nav>
     <div class="header-tools">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
@@ -322,6 +323,7 @@ HTML = """<!DOCTYPE html>
     <a href="../#research">Research <span>01</span></a>
     <a href="../#publications">Publications <span>02</span></a>
     <a href="../#cv">Experience <span>03</span></a>
+    <a href="../#media">Media <span>04</span></a>
     <div class="mm-foot">
       <a href="mailto:mengze.hong@connect.polyu.hk">Email</a>
       <a href="https://scholar.google.com/citations?user=2_sHYb0AAAAJ&amp;hl=en">Scholar</a>
@@ -386,7 +388,7 @@ HTML = """<!DOCTYPE html>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=20261203-media"></script>
   <script>
     (function () {
       var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
@@ -431,6 +433,7 @@ HTML = """<!DOCTYPE html>
     len(PAPERS), len(PAPERS), groups,
 )
 
+HTML = "\n".join(line.rstrip() for line in HTML.splitlines()) + "\n"
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(HTML)
