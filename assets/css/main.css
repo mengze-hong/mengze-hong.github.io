@@ -974,3 +974,68 @@ em { font-style: normal; }
     line-height: 1.7;
   }
 }
+
+/* CV logo alignment refinement — append after all existing main.css rules.
+   Uses the authentic assets; WeBank's English-only PNG crop is supplied separately.
+   Existing typography, content-driven item heights, and dark-mode filters stay intact. */
+
+/* A shared shallow frame aligns every company mark without enlarging the stamp. */
+#cv .exp-stamp .org-logo {
+  width: min(112px, 100%);
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  align-items: center;
+  justify-content: flex-start;
+}
+#cv .exp-stamp .org-logo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+#cv .exp-stamp .org-logo-today img { width: 90px; }
+#cv .exp-stamp .org-logo-tencent img,
+#cv .exp-stamp .org-logo-webank img { width: 110px; }
+/* 360:100 original: 108px keeps the entire mark at its natural 30px height. */
+#cv .exp-stamp .org-logo-luckin img { width: 108px; }
+
+/* Center both schools inside the same existing logo column; text stays in column 2.
+   PolyU moves 22px right on desktop, rather than moving the text or the column. */
+#cv .edu-logo { justify-content: center; }
+#cv .edu-logo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+#cv .edu-logo img[src*='polyu-mark'] { width: 48px; height: auto; }
+
+@media (min-width: 641px) {
+  /* Dates and headings share the item top; logo centers share a vertical track. */
+  #cv .exp-item { align-items: start; }
+  #cv .panel-label + .exp-item { padding-top: 16px; }
+  #cv .exp-stamp { gap: 10px; }
+  #cv .exp-date { padding-top: 0; }
+}
+
+@media (max-width: 640px) {
+  /* Retain the compact date + logo row; override the final #cv mobile rule. */
+  #cv .exp-stamp .org-logo {
+    width: 104px;
+    height: 30px;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+  }
+  #cv .exp-stamp .org-logo-today img { width: 84px; }
+  #cv .exp-stamp .org-logo-tencent img,
+  #cv .exp-stamp .org-logo-webank img,
+  #cv .exp-stamp .org-logo-luckin img { width: 104px; }
+  /* A true square, centered in the inherited 74px column (+17px from its old edge). */
+  #cv .edu-logo img[src*='polyu-mark'] { width: 40px; height: auto; }
+}
