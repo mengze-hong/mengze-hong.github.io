@@ -1201,9 +1201,9 @@ em { font-style: normal; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 19px;
-    padding: 0 5px;
-    font-size: 10px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 9px;
     line-height: 1;
     text-align: center;
   }
