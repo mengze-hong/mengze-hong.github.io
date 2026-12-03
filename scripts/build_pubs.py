@@ -283,7 +283,7 @@ HTML = """<!DOCTYPE html>
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261203-mobile-swipe">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261203-plain-hero">
   <script>
     (function () {
       try {
@@ -392,7 +392,7 @@ HTML = """<!DOCTYPE html>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/js/main.js?v=20261203-mobile-swipe"></script>
+  <script src="../assets/js/main.js?v=20261203-plain-hero"></script>
   <script>
     (function () {
       var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));

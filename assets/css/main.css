@@ -1048,10 +1048,6 @@ em { font-style: normal; }
   #cv .edu-logo img[src*='nottingham-mark'] { width: 40px; height: 40px; }
 }
 
-/* Purposeful emphasis, with the same blue / orange / purple research palette. */
-.hero-statement .hero-focus-blue { color: var(--blue-deep); }
-.hero-statement .hero-focus-orange { color: var(--orange); }
-.hero-statement .hero-focus-purple { color: var(--purple); }
 .pub-authors-mobile, .pub-venue-mobile { display: none; }
 
 @media (max-width: 640px) {
