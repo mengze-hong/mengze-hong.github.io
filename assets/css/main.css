@@ -679,8 +679,8 @@ em { font-style: normal; }
   border-radius: 14px;
   background: rgba(247, 251, 255, .72);
   color: var(--ink);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: 0 8px 22px -12px rgba(31, 58, 90, .24), 0 2px 5px rgba(31, 58, 90, .05);
   transform: rotate(-2deg);
   transform-origin: center;
