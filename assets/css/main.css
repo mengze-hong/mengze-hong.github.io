@@ -1198,9 +1198,19 @@ em { font-style: normal; }
   #publications .pub-year { font-size: 10px; }
   #publications .pub-meta .badges { gap: 4px; }
   #publications .pub-meta .badge {
-    padding: 2px 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 19px;
+    padding: 0 5px;
     font-size: 10px;
-    line-height: 1.35;
+    line-height: 1;
+    text-align: center;
+  }
+  #publications .pub-meta .badge-label {
+    display: block;
+    line-height: 1;
+    transform: translateY(.5px);
   }
 
   #publications .pub-title {
