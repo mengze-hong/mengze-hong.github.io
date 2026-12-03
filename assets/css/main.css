@@ -265,9 +265,9 @@ em { font-style: normal; }
 .pub-panel { display: grid; gap: 16px; padding: 0; background: transparent; border: 0; }
 .pub {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) 236px;
+  grid-template-columns: minmax(0, 1fr) 236px;
   align-items: start;
-  gap: 24px;
+  gap: 10px 24px;
   padding: 22px 24px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -275,10 +275,10 @@ em { font-style: normal; }
   transition: border-color .25s, box-shadow .3s var(--ease), transform .3s var(--ease);
 }
 .pub:hover { border-color: var(--line-strong); box-shadow: 0 10px 26px -19px rgba(31, 58, 120, .28); transform: translateY(-2px); }
-.pub-meta { display: flex; flex-direction: column; align-items: start; gap: 10px; }
+.pub-meta { grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 12px; }
 .pub-year { font: 11px var(--mono); color: var(--muted); }
 .badges { display: flex; flex-wrap: wrap; gap: 5px; }
-.pub-meta .badges { flex-direction: column; align-items: start; }
+.pub-meta .badges { flex-direction: row; align-items: center; }
 .badge { display: inline-block; padding: 3px 7px; border-radius: 5px; font-size: 8.5px; line-height: 1.35; font-weight: 500; white-space: nowrap; color: var(--muted); background: var(--bg); }
 .badge.ccf-a { color: var(--blue-deep); background: var(--blue-soft); }
 .badge.ccf-b { color: var(--purple); background: var(--purple-soft); }
@@ -296,7 +296,7 @@ em { font-style: normal; }
 .pub-authors b { font-weight: 500; color: var(--ink-2); }
 .pub-venue { margin-top: 6px; color: var(--blue-deep); font-size: 10.5px; line-height: 1.5; }
 .sep { margin-inline: 7px; color: var(--faint); }
-.pub-side { display: flex; flex-direction: column; align-items: end; gap: 14px; }
+.pub-side { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; align-items: end; gap: 14px; }
 .pub-cites { font: 10px var(--mono); color: var(--muted); }
 .pub-links { display: flex; flex-wrap: nowrap; justify-content: end; gap: 7px; }
 .pub-links a, .cite-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-2); font-size: 10px; line-height: 1.3; white-space: nowrap; transition: border-color .2s, background .2s; }
@@ -441,8 +441,8 @@ em { font-style: normal; }
   .hero-name { font-size: clamp(48px, 5.8vw, 68px); }
   .hero-statement { font-size: 23px; }
   .portrait-card { width: min(100%, 294px); }
-  .pub { grid-template-columns: 78px minmax(0, 1fr); gap: 16px 20px; padding: 20px; }
-  .pub-side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; }
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px; }
+  .pub-side { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; }
   .thread { padding: 21px; }
   .thread h3 { font-size: 19px; }
   .thread-papers a { font-size: 10px; }
@@ -477,8 +477,8 @@ em { font-style: normal; }
   .thread-tags span { font-size: 8px; }
   .thread-papers a { display: block; font-size: 10px; }
   .thread-papers a span { display: block; font-size: 8px; margin-top: 1px; }
-  .pub { grid-template-columns: 72px minmax(0, 1fr); gap: 18px; }
-  .pub-side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pub-side { grid-column: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
   .pub-title { font-size: 17px; }
   .cv-grid { grid-template-columns: 1fr; }
   .cv-side { display: grid; grid-template-columns: 1fr 1fr; }
@@ -500,7 +500,6 @@ em { font-style: normal; }
   .theme-toggle { width: 31px; height: 31px; }
   .hero { padding: 90px var(--pad) 20px; }
   .hero-grid { grid-template-columns: 1fr; gap: 26px; }
-  .hero-pills { max-width: calc(100% - 88px); }
   .hero-name { margin-top: 18px; font-size: clamp(39px, 11.5vw, 60px); }
   .hero-statement { margin-top: 16px; max-width: 27ch; font-size: 23px; line-height: 1.35; }
   .hero-sub { font-size: 12.5px; margin-top: 14px; }
@@ -513,7 +512,6 @@ em { font-style: normal; }
   .hero-socials { gap: 3px; }
   .social-link { width: 28px; height: 28px; }
   .social-link svg { width: 17px; height: 17px; }
-  .hero-visual { position: absolute; top: 92px; right: var(--pad); width: clamp(64px, 20vw, 80px); }
   .portrait-card { width: 100%; border-radius: 12px; transform: rotate(1.5deg); }
   .section { padding-block: 30px; }
   .section-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
@@ -745,33 +743,9 @@ em { font-style: normal; }
   .scholar-overlap { left: -20px; bottom: -24px; }
 }
 @media (max-width: 640px) {
-  /* The same single card becomes a flow strip, never a face/name overlay. */
-  .hero-visual.hero-overlap { display: contents; }
-  .hero-overlap .portrait-card {
-    position: absolute;
-    top: 92px;
-    right: var(--pad);
-    width: clamp(64px, 20vw, 80px);
-    border-radius: 12px;
-    transform: rotate(1.5deg);
-  }
   .hero .hero-socials { gap: 18px; margin-top: 14px; }
   .hero .hero-socials .social-link { height: 28px; font-size: 11px; gap: 6px; }
   .hero .hero-socials .social-link svg { width: 16px; height: 16px; }
-  .scholar-overlap {
-    position: static;
-    justify-self: start;
-    width: min(248px, 100%);
-    height: 94px;
-    margin-top: -8px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    transform: none;
-    box-shadow: 0 5px 16px -12px rgba(31, 58, 90, .2);
-  }
-  .scholar-overlap-metrics { margin-top: 7px; }
-  .scholar-overlap-stat:first-child strong { font-size: 30px; }
-  .scholar-overlap-stat strong { font-size: 22px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy > * { animation: hero-overlap-arrive .6s var(--ease) backwards; }
@@ -803,6 +777,200 @@ em { font-style: normal; }
   .scholar-overlap { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-@media (max-width: 360px) {
-  .hero .hero-pills { min-height: 72px; align-content: flex-start; align-items: flex-start; }
+
+/* Deliberate desktop line breaks; narrow screens keep natural, readable flow. */
+@media (min-width: 1024px) {
+  .hero-statement { max-width: 100%; }
+  .hero-statement-line { display: block; white-space: nowrap; }
+}
+#research .thread h3 { font-size: clamp(22px, 1.6vw, 23px); }
+#research .thread > p { font-size: 14px; }
+#research .thread-chip { font-size: 11px; }
+#research .thread-tags { gap: 7px 14px; }
+#research .thread-tags span { font-size: 10px; }
+#research .thread-papers .label { font-size: 9px; }
+#research .thread-papers a { font-size: 12px; line-height: 1.55; }
+#research .thread-papers a span { font-size: 9.5px; }
+
+/* Research: larger type without oversized internal whitespace. */
+#research.section { padding-block: 32px; }
+#research .section-head { gap: 28px; margin-bottom: 20px; }
+#research .section-title { font-size: clamp(30px, 2.6vw, 37px); }
+#research .section-lede { font-size: 14px; line-height: 1.6; }
+#research .thread { padding: 21px; }
+#research .thread-top { margin-bottom: 12px; }
+#research .thread > p { margin-top: 9px; line-height: 1.55; }
+#research .thread-tags { margin: 12px 0 14px; }
+#research .thread-papers { padding-top: 11px; }
+#research .thread-papers .label { margin-bottom: 6px; }
+#research .thread-papers a { padding-block: 3px; transition: color .2s; }
+#research .thread-papers a span { transition: color .2s; }
+#research .thread-papers a:hover,
+#research .thread-papers a:focus-visible { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
+#research .thread-papers a:hover span,
+#research .thread-papers a:focus-visible span { color: var(--blue-deep); }
+#research .thread:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 30%, transparent); }
+#research .thread-papers a span::after { content: '↗'; display: inline-block; margin-left: 5px; font: 11px/1 var(--sans); opacity: .7; transition: transform .2s var(--ease); }
+#research .thread-papers a:hover span::after,
+#research .thread-papers a:focus-visible span::after { transform: translate(1px, -1px); }
+
+/* Append after the current stylesheet. Desktop/tablet styling is untouched. */
+@media (max-width: 640px) {
+  /* Full-width introduction, followed by a small photo + plain Scholar row. */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .hero .hero-copy { min-height: 0; }
+  .hero .hero-pills {
+    max-width: none;
+    min-height: 0; /* Also clears the old <=360px absolute-photo workaround. */
+  }
+  .hero .hero-statement { max-width: none; }
+  .hero-visual.hero-overlap {
+    position: static;
+    inset: auto;
+    display: grid;
+    grid-template-columns: clamp(88px, 24vw, 104px) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 0;
+    justify-self: stretch;
+    margin: 0;
+  }
+  .hero .hero-overlap .portrait-card,
+  .hero .hero-overlap .portrait-card:hover {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  .hero .hero-overlap .portrait-card picture,
+  .hero .hero-overlap .portrait-card img {
+    width: 100%;
+    height: auto;
+  }
+  .hero .hero-overlap .portrait-card img { object-fit: contain; }
+  .hero .scholar-overlap,
+  .hero .scholar-overlap:hover {
+    position: static;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+  }
+  .hero .scholar-overlap-caption {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .hero .scholar-overlap-metrics {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .hero .scholar-overlap-stat { gap: 4px; }
+  .hero .scholar-overlap-stat strong { font-size: 24px; }
+  .hero .scholar-overlap-stat:first-child strong { font-size: 30px; }
+  .hero .scholar-overlap-stat > span {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  /* Compact spacing, retaining the larger Research typography. */
+  #research.section { padding-block: 24px; }
+  #research .section-head {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  #research .section-title {
+    margin-top: 6px;
+    font-size: clamp(28px, 7.4vw, 30px);
+    line-height: 1.15;
+  }
+  #research .section-lede {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  #research .threads { gap: 10px; }
+  #research .thread { padding: 16px 18px; }
+  #research .thread-top { margin-bottom: 8px; }
+  #research .thread h3 {
+    font-size: clamp(22px, 1.6vw, 23px);
+    line-height: 1.25;
+  }
+  #research .thread > p {
+    margin-top: 7px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  #research .thread-tags {
+    gap: 4px 12px;
+    margin: 8px 0 9px;
+  }
+  #research .thread-tags span { font-size: 10px; }
+  #research .thread-papers {
+    margin-top: 0;
+    padding-top: 8px;
+  }
+  #research .thread-papers .label {
+    font-size: 9px;
+    margin-bottom: 3px;
+  }
+  #research .thread-papers a {
+    padding-block: 3px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  #research .thread-papers a span { font-size: 9.5px; }
+
+  /* Only the Experience panel: do not alter Education or Honors. */
+  #cv .cv-grid > .cv-panel { padding: 18px; }
+  #cv .cv-grid > .cv-panel > .panel-label { margin-bottom: 0; }
+  #cv .exp-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-block: 14px;
+  }
+  #cv .panel-label + .exp-item { padding-top: 8px; }
+  #cv .exp-item:last-child { padding-bottom: 0; }
+  #cv .exp-stamp {
+    gap: 10px;
+    min-height: 0;
+  }
+  #cv .exp-date { padding-top: 0; }
+  #cv .exp-stamp .org-logo {
+    width: 104px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #cv .exp-role { margin-top: 4px; }
+  #cv .exp-item p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
 }
