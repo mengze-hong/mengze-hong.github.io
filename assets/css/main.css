@@ -1062,40 +1062,52 @@ em { font-style: normal; }
   .footer-grid { display: none; }
 }
 
-/* Mobile: text-first hero, profile links, and native Research rail. */
+/* Mobile: compact identity with portrait, profile links, and Research rail. */
 @media (max-width: 640px) {
   /* Flatten only the mobile layout wrappers, not their semantic children.
      No row gaps: each existing child supplies its own deliberate spacing. */
   .hero .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(88px, 24vw, 104px);
     align-items: center;
-    gap: 0 10px;
+    gap: 0 16px;
   }
   .hero .hero-copy {
     display: contents;
   }
-  .hero .hero-visual.hero-overlap { display: none; }
+  .hero .hero-visual.hero-overlap {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 104px;
+  }
+  .hero .scholar-overlap,
+  .hero .scholar-overlap:hover { display: none; }
   .hero .hero-pills {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 1;
     min-height: 0;
     max-width: none;
-    margin: 0 0 16px;
+    margin: 0 0 12px;
   }
   .hero .hero-name {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
     min-width: 0;
     margin: 0;
     font-size: clamp(35px, 10vw, 44px);
     line-height: 1.08;
   }
-  .hero .hero-name .name-line { white-space: nowrap; }
+  .hero .hero-name .name-line { white-space: normal; }
   .hero .hero-statement {
     grid-column: 1 / -1;
     grid-row: 3;
     max-width: none;
-    margin-top: 16px;
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.5;
   }
   .hero .hero-actions {
     grid-column: 1 / -1;
