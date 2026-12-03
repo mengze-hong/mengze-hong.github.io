@@ -399,8 +399,18 @@
       var done = function () {
         showToast('BibTeX copied to clipboard');
         var old = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        setTimeout(function () { btn.textContent = old; }, 1800);
+        var oldAria = btn.getAttribute('aria-label');
+        var compact = !!btn.closest('#publications') &&
+          window.matchMedia('(max-width: 640px)').matches;
+        btn.textContent = compact ? '✓' : 'Copied ✓';
+        if (compact) btn.setAttribute('aria-label', 'BibTeX copied to clipboard');
+        setTimeout(function () {
+          btn.textContent = old;
+          if (compact) {
+            if (oldAria === null) btn.removeAttribute('aria-label');
+            else btn.setAttribute('aria-label', oldAria);
+          }
+        }, 1800);
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
