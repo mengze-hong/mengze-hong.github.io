@@ -201,6 +201,16 @@
     reveals.forEach(function (el) { revealObs.observe(el); });
   }
 
+  /* ---------- Research rail: keep keyboard-focused cards in view ---------- */
+  var researchRail = document.querySelector('#research .threads');
+  if (researchRail) {
+    researchRail.addEventListener('focusin', function (event) {
+      if (!window.matchMedia('(max-width: 640px)').matches) return;
+      var card = event.target.closest('.thread');
+      if (card) card.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'auto' });
+    });
+  }
+
   /* ---------- Count up ---------- */
   var counters = document.querySelectorAll('[data-count]');
   function countUp(el) {

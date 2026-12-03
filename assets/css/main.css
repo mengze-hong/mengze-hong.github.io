@@ -979,10 +979,11 @@ em { font-style: normal; }
    Uses the authentic assets; WeBank's English-only PNG crop is supplied separately.
    Existing typography, content-driven item heights, and dark-mode filters stay intact. */
 
-/* A shared shallow frame aligns every company mark without enlarging the stamp. */
+/* A shared shallow frame aligns every company mark on the same vertical center. */
+#cv .exp-date { white-space: nowrap; }
 #cv .exp-stamp .org-logo {
-  width: min(112px, 100%);
-  height: 30px;
+  width: min(116px, 100%);
+  height: 32px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -998,11 +999,11 @@ em { font-style: normal; }
   max-height: 100%;
   object-fit: contain;
 }
-#cv .exp-stamp .org-logo-today img { width: 90px; }
-#cv .exp-stamp .org-logo-tencent img,
-#cv .exp-stamp .org-logo-webank img { width: 110px; }
-/* 360:100 original: 108px keeps the entire mark at its natural 30px height. */
-#cv .exp-stamp .org-logo-luckin img { width: 108px; }
+#cv .exp-stamp .org-logo-today img { width: 84px; }
+#cv .exp-stamp .org-logo-tencent img { width: 110px; }
+#cv .exp-stamp .org-logo-webank img { width: 100px; }
+/* Preserve the complete 360:100 wordmark at a slightly larger natural scale. */
+#cv .exp-stamp .org-logo-luckin img { width: 114px; }
 
 /* Center both schools inside the same existing logo column; text stays in column 2.
    PolyU moves 22px right on desktop, rather than moving the text or the column. */
@@ -1015,6 +1016,12 @@ em { font-style: normal; }
   object-fit: contain;
 }
 #cv .edu-logo img[src*='polyu-mark'] { width: 48px; height: auto; }
+#cv .edu-logo img[src*='nottingham-mark'] {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  filter: none;
+}
 
 @media (min-width: 641px) {
   /* Dates and headings share the item top; logo centers share a vertical track. */
@@ -1027,15 +1034,192 @@ em { font-style: normal; }
 @media (max-width: 640px) {
   /* Retain the compact date + logo row; override the final #cv mobile rule. */
   #cv .exp-stamp .org-logo {
-    width: 104px;
-    height: 30px;
+    width: 112px;
+    height: 32px;
     flex: 0 0 auto;
     justify-content: flex-end;
   }
-  #cv .exp-stamp .org-logo-today img { width: 84px; }
-  #cv .exp-stamp .org-logo-tencent img,
-  #cv .exp-stamp .org-logo-webank img,
-  #cv .exp-stamp .org-logo-luckin img { width: 104px; }
+  #cv .exp-stamp .org-logo-today img { width: 78px; }
+  #cv .exp-stamp .org-logo-tencent img { width: 104px; }
+  #cv .exp-stamp .org-logo-webank img { width: 96px; }
+  #cv .exp-stamp .org-logo-luckin img { width: 112px; }
   /* A true square, centered in the inherited 74px column (+17px from its old edge). */
   #cv .edu-logo img[src*='polyu-mark'] { width: 40px; height: auto; }
+  #cv .edu-logo img[src*='nottingham-mark'] { width: 40px; height: 40px; }
+}
+
+/* Purposeful emphasis, with the same blue / orange / purple research palette. */
+.hero-statement .hero-focus-blue { color: var(--blue-deep); }
+.hero-statement .hero-focus-orange { color: var(--orange); }
+.hero-statement .hero-focus-purple { color: var(--purple); }
+.pub-authors-mobile, .pub-venue-mobile { display: none; }
+
+@media (max-width: 640px) {
+  #publications .pub { padding: 17px 18px; gap: 9px; }
+  #publications .pub-authors { margin-top: 6px; }
+  #publications .pub-venue { margin-top: 4px; }
+  #publications .pub-authors-full,
+  #publications .pub-venue-full { display: none; }
+  #publications .pub-authors-mobile,
+  #publications .pub-venue-mobile { display: block; white-space: nowrap; }
+  #media .media-podcast { display: none; }
+  .footer-grid { display: none; }
+}
+
+/* Mobile: portrait beside the name, plain Scholar metrics, native Research rail. */
+@media (max-width: 640px) {
+  /* Flatten only the mobile layout wrappers, not their semantic children.
+     No row gaps: each existing child supplies its own deliberate spacing. */
+  .hero .hero-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(54px, 14.6vw, 68px);
+    align-items: center;
+    gap: 0 10px;
+  }
+  .hero .hero-copy,
+  .hero .hero-visual.hero-overlap {
+    display: contents;
+  }
+  .hero .hero-pills {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 0;
+    max-width: none;
+    margin: 0 0 16px;
+  }
+  .hero .hero-name {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(35px, 10vw, 44px);
+    line-height: 1.08;
+  }
+  .hero .hero-name .name-line { white-space: nowrap; }
+  .hero .hero-overlap .portrait-card,
+  .hero .hero-overlap .portrait-card:hover {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 1641;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  .hero .hero-overlap .portrait-card picture,
+  .hero .hero-overlap .portrait-card img {
+    width: 100%;
+    height: auto;
+  }
+  .hero .hero-overlap .portrait-card img { object-fit: contain; }
+  .hero .hero-statement {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: none;
+    margin-top: 16px;
+  }
+  .hero .hero-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 18px;
+  }
+  .hero .hero-socials {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin-top: 12px;
+  }
+  /* A plain, full-width Scholar link/metrics row; no isolated photo or card. */
+  .hero .scholar-overlap,
+  .hero .scholar-overlap:hover {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    position: static;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 14px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+  }
+
+  #research .section-lede { display: none; }
+  #research .threads {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-block: 2px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  #research .threads:focus-visible { outline-offset: -2px; }
+  #research .threads::-webkit-scrollbar { height: 5px; }
+  #research .threads::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 99px;
+  }
+  #research .thread {
+    flex: 0 0 clamp(250px, calc(100vw - 78px), 318px);
+    min-width: 0;
+    height: auto;
+    padding: 16px 18px;
+    scroll-snap-align: start;
+    /* Offscreen cards must not depend on reveal or a mouse tilt transform. */
+    opacity: 1;
+    transform: none !important;
+    animation: none;
+    transition: none;
+  }
+  #research .thread:focus-within {
+    box-shadow: none;
+    outline: 2px solid color-mix(in srgb, var(--blue) 45%, transparent);
+    outline-offset: -2px;
+  }
+  #research .thread h3 { font-size: 22px; line-height: 1.25; }
+  #research .thread > p { font-size: 14px; line-height: 1.55; }
+  #research .thread-papers a {
+    display: flex;
+    min-width: 0;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  #research .thread-papers a span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  #research .swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    color: var(--muted);
+    font: 10px/1.5 var(--mono);
+  }
+  #research .swipe-hint span { color: var(--blue-deep); }
 }
